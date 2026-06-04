@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "scene": { "name": "Movement Gym", "gravity": [0, -9.81, 0] },
+  "assets": [],
+  "feelProfile": { "maxSpeed": 7, "jumpVelocity": 8 },
+  "beats": [{ "id": "jump-gap" }, { "id": "goal" }],
+  "entities": [
+    { "uid": "start-platform", "components": { "transform": { "position": [0, -0.5, 5], "scale": [5, 1, 5] }, "physics": { "bodyType": "fixed" }, "collider": { "shape": "cuboid", "size": [5, 1, 5], "layer": "Environment", "materialId": 2 }, "render": { "mesh": "cube", "materialId": 2 } } },
+    { "uid": "path-1", "components": { "transform": { "position": [0, 0, 0], "scale": [3, 0.5, 4] }, "physics": { "bodyType": "fixed" }, "collider": { "shape": "cuboid", "size": [3, 0.5, 4], "layer": "Environment", "materialId": 2 }, "render": { "mesh": "cube", "materialId": 2 } } },
+    { "uid": "jump-gap", "components": { "transform": { "position": [0, 0.25, -4], "scale": [2.5, 0.5, 2.5] }, "physics": { "bodyType": "fixed" }, "collider": { "shape": "cuboid", "size": [2.5, 0.5, 2.5], "layer": "Environment", "materialId": 2 }, "render": { "mesh": "cube", "materialId": 2 } } },
+    { "uid": "bounce-pad", "components": { "transform": { "position": [2.5, 0.2, -1], "scale": [1, 0.3, 1] }, "physics": { "bodyType": "fixed" }, "collider": { "shape": "cuboid", "size": [1, 0.3, 1], "sensor": true, "layer": "Sensor", "materialId": 5 }, "render": { "mesh": "cube", "materialId": 5 }, "trigger": "bounce" } },
+    { "uid": "pushable-crate", "components": { "transform": { "position": [-1.5, 3, 0], "scale": [1, 1, 1] }, "physics": { "bodyType": "dynamic" }, "collider": { "shape": "cuboid", "size": [1, 1, 1], "layer": "DynamicObject", "materialId": 3 }, "render": { "mesh": "cube", "materialId": 3 } } },
+    { "uid": "moving-platform-placeholder", "components": { "transform": { "position": [3.5, 0.4, -5], "scale": [2, 0.4, 2] }, "physics": { "bodyType": "kinematic" }, "collider": { "shape": "cuboid", "size": [2, 0.4, 2], "layer": "Environment", "materialId": 2 }, "render": { "mesh": "cube", "materialId": 2 } } },
+    { "uid": "checkpoint", "components": { "transform": { "position": [0, 1, -4], "scale": [1, 1, 1] }, "physics": { "bodyType": "fixed" }, "collider": { "shape": "cuboid", "size": [1, 1, 1], "sensor": true, "layer": "Sensor", "materialId": 5 }, "render": { "mesh": "cube", "materialId": 5 }, "checkpoint": true } },
+    { "uid": "goal-trigger", "components": { "transform": { "position": [0, 1, -7], "scale": [2, 2, 1] }, "physics": { "bodyType": "fixed" }, "collider": { "shape": "cuboid", "size": [2, 2, 1], "sensor": true, "layer": "Sensor", "materialId": 5 }, "render": { "mesh": "cube", "materialId": 5 }, "trigger": "goal" } },
+    { "uid": "player", "components": { "transform": { "position": [0, 2, 6], "scale": [0.8, 1.5, 0.8] }, "physics": { "bodyType": "dynamic", "lockRotations": true }, "collider": { "shape": "capsule", "radius": 0.38, "halfHeight": 0.55, "layer": "Player", "materialId": 1 }, "render": { "mesh": "capsule", "materialId": 1 }, "player": true, "cameraTarget": true } }
+  ]
+}
